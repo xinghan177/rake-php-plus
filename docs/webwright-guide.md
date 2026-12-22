@@ -217,7 +217,7 @@ python -m webwright.run.cli ... --task-id taskB -o outputs/parallel &
 ## 參考來源
 
 - GitHub: <https://github.com/microsoft/Webwright>
-- 官方介紹頁: <https://microsoft.github.io/Webwright/>
+- 官方介紹頁: <https://microsoft.github.io/CUAWright/>
 - Microsoft Research 文章: <https://www.microsoft.com/en-us/research/articles/webwright-a-terminal-is-all-you-need-for-web-agents/>
 - MarkTechPost 報導: <https://www.marktechpost.com/2026/05/24/microsoft-research-releases-webwright-a-terminal-native-web-agent-framework-that-scores-60-1-on-odysseys-up-from-base-gpt-5-4s-33-5/>
 - WinBuzzer 報導: <https://winbuzzer.com/2026/05/25/microsoft-webwright-turns-web-agents-into-reusable-code-xcxwbn/>
