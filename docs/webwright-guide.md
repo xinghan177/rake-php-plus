@@ -6,9 +6,9 @@
 
 Microsoft 於 2026-10-03 將 Webwright 更名為 [CUAWright](https://github.com/microsoft/CUAWright)，瀏覽器功能仍可用，舊的 `webwright` CLI 與 Python import 仍有相容性支援。本文其餘章節保留 2026 年 5 月的研究背景與當時的 benchmark 數字。
 
-現在新安裝可由上游的 [Browser Quick Start](https://github.com/microsoft/CUAWright/blob/35dbcf389ce2d9a77eb22f539c79a1274ea53559/README.md#-browser-quick-start) 開始。建立 virtual environment 後，安裝方式仍為 `pip install -e .` 和 `playwright install chromium`。最新文件的瀏覽器執行入口為 `python -m cuawright.webwright.run.cli main`，其後接 `-c`、`-t`、`--start-url`、`--task-id` 與 `-o` 等參數。本文第七節 CLI 是當時的範例，使用最新版時請採用上游 Quick Start 的指令。
+現在新安裝可由上游的 [Browser Quick Start](https://github.com/microsoft/CUAWright/blob/35dbcf389ce2d9a77eb22f539c79a1274ea53559/README.md#-browser-quick-start) 開始。建立 virtual environment 後，安裝方式仍為 `pip install -e .` 和 `playwright install chromium`。最新文件的瀏覽器執行入口為 `python -m cuawright.webwright.run.cli main`，其後接 `-c`、`-t`、`--start-url`、`--task-id` 與 `-o` 等參數。本文第七節已更新為上述 CLI。
 
-此更新已核對上游 README（commit `35dbcf389ce2d9a77eb22f539c79a1274ea53559`）；尚未執行本機安裝或付費模型完整測試。
+此更新已核對上游 README（commit `35dbcf389ce2d9a77eb22f539c79a1274ea53559`）；已在 Windows 的獨立 Python 3.12.16 virtual environment 執行 `pip install -e .`、`playwright install chromium`、CLI `main --help`、`pip check`，並成功以 Headless Chromium 開啟本地測試頁面。未執行需要 API key 或付費模型的完整任務。
 
 ## 一、什麼是 Webwright?
 
@@ -19,7 +19,7 @@ Microsoft 於 2026-10-03 將 Webwright 更名為 [CUAWright](https://github.com/
 - 授權: MIT
 - 語言: Python 3.10+
 - 瀏覽器: Chromium(Playwright)
-- Repo: https://github.com/microsoft/Webwright
+- Repo: https://github.com/microsoft/CUAWright
 
 ## 二、架構(極簡四件套,約 1300 行)
 
@@ -53,8 +53,8 @@ Odysseys 60.1% 較 base GPT-5.4 的 33.5% 提升 **26.6 點**,較 prior SOTA 提
 ## 五、安裝步驟(本機)
 
 ```bash
-git clone https://github.com/microsoft/Webwright.git
-cd Webwright
+git clone https://github.com/microsoft/CUAWright.git
+cd CUAWright
 
 # 建立虛擬環境
 python -m venv .venv
@@ -84,7 +84,7 @@ Repo 內附對應的 config 檔:
 ## 七、跑第一個任務
 
 ```bash
-python -m webwright.run.cli \
+python -m cuawright.webwright.run.cli main \
     -c base.yaml -c model_claude.yaml \
     -t "Search for flights from SEA to JFK on 2026-08-15 to 2026-08-20" \
     --start-url https://www.google.com/flights \
@@ -216,7 +216,7 @@ python -m webwright.run.cli ... --task-id taskB -o outputs/parallel &
 
 ## 參考來源
 
-- GitHub: <https://github.com/microsoft/Webwright>
+- GitHub: <https://github.com/microsoft/CUAWright>
 - 官方介紹頁: <https://microsoft.github.io/CUAWright/>
 - Microsoft Research 文章: <https://www.microsoft.com/en-us/research/articles/webwright-a-terminal-is-all-you-need-for-web-agents/>
 - MarkTechPost 報導: <https://www.marktechpost.com/2026/05/24/microsoft-research-releases-webwright-a-terminal-native-web-agent-framework-that-scores-60-1-on-odysseys-up-from-base-gpt-5-4s-33-5/>
