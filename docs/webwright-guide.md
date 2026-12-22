@@ -2,6 +2,14 @@
 
 > 個人研究筆記 — 整理 Microsoft Research 於 2026 年 5 月發布的 Webwright,做為日後本機安裝與使用的參考。
 
+## 2026-12-22 更新：CUAWright 相容性
+
+Microsoft 於 2026-10-03 將 Webwright 更名為 [CUAWright](https://github.com/microsoft/CUAWright)，瀏覽器功能仍可用，舊的 `webwright` CLI 與 Python import 仍有相容性支援。本文其餘章節保留 2026 年 5 月的研究背景與當時的 benchmark 數字。
+
+現在新安裝可由上游的 [Browser Quick Start](https://github.com/microsoft/CUAWright/blob/35dbcf389ce2d9a77eb22f539c79a1274ea53559/README.md#-browser-quick-start) 開始。建立 virtual environment 後，安裝方式仍為 `pip install -e .` 和 `playwright install chromium`。最新文件的瀏覽器執行入口為 `python -m cuawright.webwright.run.cli main`，其後接 `-c`、`-t`、`--start-url`、`--task-id` 與 `-o` 等參數。本文第七節 CLI 是當時的範例，使用最新版時請採用上游 Quick Start 的指令。
+
+此更新已核對上游 README（commit `35dbcf389ce2d9a77eb22f539c79a1274ea53559`）；尚未執行本機安裝或付費模型完整測試。
+
 ## 一、什麼是 Webwright?
 
 **Webwright** 是 Microsoft Research 開源的 **terminal-native web agent framework**。
