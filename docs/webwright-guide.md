@@ -199,10 +199,10 @@ python <generated-script>.py
 
 ```bash
 # Terminal A
-python -m webwright.run.cli ... --task-id taskA -o outputs/parallel &
+python -m cuawright.webwright.run.cli main ... --task-id taskA -o outputs/parallel &
 
 # Terminal B
-python -m webwright.run.cli ... --task-id taskB -o outputs/parallel &
+python -m cuawright.webwright.run.cli main ... --task-id taskB -o outputs/parallel &
 ```
 
 注意整體 API rate limit;CPU / RAM 隨 Chromium 實例數線性上升。
